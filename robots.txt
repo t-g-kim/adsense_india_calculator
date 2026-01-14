@@ -1,0 +1,6 @@
+# India Calculator Hub - robots.txt
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://india-calculator-hub.pages.dev/sitemap.xml

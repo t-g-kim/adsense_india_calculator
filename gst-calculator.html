@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- Essential SEO Tags -->
+    <meta name="description" content="Free GST Calculator for India. Calculate GST at 5%, 12%, 18%, 28%. Add or remove GST from price. Instant GST calculation with reverse GST support.">
+    <meta name="keywords" content="gst calculator india, gst calculation, reverse gst calculator, gst amount calculator, goods and services tax calculator, gst inclusive exclusive">
+    <meta name="author" content="India Calculator Hub">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://india-calculator-hub.pages.dev/gst-calculator.html">
+    <meta property="og:title" content="GST Calculator India - Calculate GST Online">
+    <meta property="og:description" content="Calculate GST at 5%, 12%, 18%, 28%. Free online GST calculator with instant results.">
+    <meta property="og:locale" content="en_IN">
+    
+    <!-- Mobile -->
+    <meta name="theme-color" content="#ff9933">
+    <meta name="geo.region" content="IN">
+    
+    <title>GST Calculator India - Free Online Goods & Services Tax Calculator</title>
+    <link rel="canonical" href="https://india-calculator-hub.pages.dev/gst-calculator.html">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6690487239486575" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1><a href="index.html">🇮🇳 India Calculator Hub</a></h1>
+                <nav><a href="index.html" class="nav-link">Home</a></nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="calculator-page">
+            <div class="calculator-header">
+                <h2>🧾 GST Calculator</h2>
+                <p>Calculate Goods and Services Tax instantly</p>
+            </div>
+
+            <div class="calculator-layout">
+                <div class="calculator-main">
+                    <div class="calculator-form">
+                        <div class="form-group">
+                            <label for="calculationType">Calculation Type</label>
+                            <select id="calculationType">
+                                <option value="addGst">Add GST to Price (Exclusive → Inclusive)</option>
+                                <option value="removeGst">Remove GST from Price (Inclusive → Exclusive)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="amount">Amount (₹)</label>
+                            <input type="number" id="amount" placeholder="10000" min="0" step="0.01" value="10000">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gstRate">GST Rate (%)</label>
+                            <select id="gstRate">
+                                <option value="0">0% - Nil Rated</option>
+                                <option value="0.25">0.25% - Rough Diamonds</option>
+                                <option value="3">3% - Gold, Silver</option>
+                                <option value="5">5% - Essential Goods</option>
+                                <option value="12">12% - Processed Food</option>
+                                <option value="18" selected>18% - Standard Rate</option>
+                                <option value="28">28% - Luxury Items</option>
+                            </select>
+                        </div>
+
+                        <div class="button-group">
+                            <button type="button" class="btn-primary" onclick="calculateGST()">Calculate GST</button>
+                            <button type="button" class="btn-secondary" onclick="resetGSTForm()">Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="calculator-result" id="result" style="display: none;">
+                        <h3>GST Calculation</h3>
+                        <div class="result-row">
+                            <span>Original Amount:</span>
+                            <strong id="originalAmount">₹0</strong>
+                        </div>
+                        <div class="result-row">
+                            <span>GST Rate:</span>
+                            <strong id="displayGstRate">0%</strong>
+                        </div>
+                        <div class="result-row highlight">
+                            <span>GST Amount:</span>
+                            <strong id="gstAmount" class="text-primary">₹0</strong>
+                        </div>
+                        <div class="result-row highlight">
+                            <span>Total Amount:</span>
+                            <strong id="totalAmount" class="text-success">₹0</strong>
+                        </div>
+                        <div class="result-breakdown">
+                            <h4>Breakdown</h4>
+                            <div class="result-row">
+                                <span>Price (Exclusive of GST):</span>
+                                <strong id="priceExclusive">₹0</strong>
+                            </div>
+                            <div class="result-row">
+                                <span>Price (Inclusive of GST):</span>
+                                <strong id="priceInclusive">₹0</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3>GST Rates in India</h3>
+                        <ul>
+                            <li><strong>0% (Nil Rated):</strong> Fresh fruits, vegetables, milk, bread, salt</li>
+                            <li><strong>0.25%:</strong> Rough diamonds and precious stones</li>
+                            <li><strong>3%:</strong> Gold, silver ornaments</li>
+                            <li><strong>5%:</strong> Essential items - sugar, tea, coffee, edible oils, coal</li>
+                            <li><strong>12%:</strong> Processed food, computers, mobile phones under ₹25,000</li>
+                            <li><strong>18%:</strong> Most goods & services - hair oil, toothpaste, soap, capital goods</li>
+                            <li><strong>28%:</strong> Luxury items - cars, motorcycles, AC, refrigerator, cigarettes</li>
+                        </ul>
+                        
+                        <h3>How to Calculate GST?</h3>
+                        <p><strong>Add GST:</strong> GST Amount = (Price × GST%) / 100</p>
+                        <p><strong>Remove GST:</strong> GST Amount = Price - [Price × (100 / (100 + GST%))]</p>
+                        
+                        <h3>GST Components</h3>
+                        <ul>
+                            <li><strong>CGST:</strong> Central GST (Half of total GST)</li>
+                            <li><strong>SGST:</strong> State GST (Half of total GST)</li>
+                            <li><strong>IGST:</strong> Integrated GST (For inter-state transactions)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <aside class="calculator-sidebar">
+                    <div class="ad-container ad-sidebar">
+                        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6690487239486575" data-ad-slot="1234567894" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <script>
+function calculateGST() {
+    const amount = parseFloat(document.getElementById('amount').value) || 0;
+    const gstRate = parseFloat(document.getElementById('gstRate').value) || 0;
+    const calculationType = document.getElementById('calculationType').value;
+    
+    let gstAmount, priceExclusive, priceInclusive;
+    
+    if (calculationType === 'addGst') {
+        // Add GST to price
+        priceExclusive = amount;
+        gstAmount = (amount * gstRate) / 100;
+        priceInclusive = amount + gstAmount;
+    } else {
+        // Remove GST from price
+        priceInclusive = amount;
+        priceExclusive = amount / (1 + gstRate / 100);
+        gstAmount = amount - priceExclusive;
+    }
+    
+    // Display results
+    document.getElementById('result').style.display = 'block';
+    document.getElementById('originalAmount').textContent = formatCurrency(amount);
+    document.getElementById('displayGstRate').textContent = gstRate + '%';
+    document.getElementById('gstAmount').textContent = formatCurrency(gstAmount);
+    document.getElementById('totalAmount').textContent = formatCurrency(priceInclusive);
+    document.getElementById('priceExclusive').textContent = formatCurrency(priceExclusive);
+    document.getElementById('priceInclusive').textContent = formatCurrency(priceInclusive);
+    
+    document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function formatCurrency(amount) {
+    return '₹' + amount.toLocaleString('en-IN', {
+        maximumFractionDigits: 2,
+        minimumFractionDigits: 2
+    });
+}
+
+function resetGSTForm() {
+    document.getElementById('amount').value = '10000';
+    document.getElementById('gstRate').value = '18';
+    document.getElementById('calculationType').value = 'addGst';
+    document.getElementById('result').style.display = 'none';
+}
+    </script>
+</body>
+</html>

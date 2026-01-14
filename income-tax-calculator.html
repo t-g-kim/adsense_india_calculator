@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <!-- Essential SEO Tags -->
+    <meta name="description" content="Free Income Tax Calculator for India FY 2025-26. Calculate tax under old & new regime. Compare tax savings with Section 80C, 80D deductions. Get instant tax liability.">
+    <meta name="keywords" content="income tax calculator india, tax calculator 2025-26, old vs new tax regime, income tax slab, section 80c calculator, tax saving calculator india">
+    <meta name="author" content="India Calculator Hub">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://india-calculator-hub.pages.dev/income-tax-calculator.html">
+    <meta property="og:title" content="Income Tax Calculator India - FY 2025-26">
+    <meta property="og:description" content="Calculate income tax for FY 2025-26. Compare old vs new regime with instant results.">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:site_name" content="India Calculator Hub">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Income Tax Calculator India 2025-26">
+    <meta name="twitter:description" content="Calculate your tax liability under old and new tax regime">
+    
+    <!-- Mobile Optimization -->
+    <meta name="theme-color" content="#ff9933">
+    <meta name="geo.region" content="IN">
+    
+    <title>Income Tax Calculator India - FY 2025-26 | Old vs New Regime</title>
+    <link rel="canonical" href="https://india-calculator-hub.pages.dev/income-tax-calculator.html">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon.svg">
+    
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6690487239486575"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1><a href="index.html">🇮🇳 India Calculator Hub</a></h1>
+                <nav><a href="index.html" class="nav-link">Home</a></nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="calculator-page">
+            <div class="calculator-header">
+                <h2>📊 Income Tax Calculator FY 2025-26</h2>
+                <p>Calculate tax liability under old and new tax regime</p>
+            </div>
+
+            <div class="calculator-layout">
+                <div class="calculator-main">
+                    <div class="calculator-form">
+                        <div class="form-group">
+                            <label for="annualIncome">Annual Income (₹)</label>
+                            <input type="number" id="annualIncome" placeholder="500000" min="0" step="1000" value="800000">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taxRegime">Tax Regime</label>
+                            <select id="taxRegime">
+                                <option value="old">Old Tax Regime (with deductions)</option>
+                                <option value="new">New Tax Regime (without deductions)</option>
+                            </select>
+                        </div>
+
+                        <div id="deductionsSection" style="display: block;">
+                            <h3>Deductions (Old Regime Only)</h3>
+                            
+                            <div class="form-group">
+                                <label for="section80C">Section 80C (PPF, EPF, LIC) - Max ₹1,50,000</label>
+                                <input type="number" id="section80C" placeholder="0" min="0" max="150000" step="1000" value="0">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="section80D">Section 80D (Health Insurance) - Max ₹50,000</label>
+                                <input type="number" id="section80D" placeholder="0" min="0" max="50000" step="1000" value="0">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="hra">HRA Exemption</label>
+                                <input type="number" id="hra" placeholder="0" min="0" step="1000" value="0">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="homeLoanInterest">Home Loan Interest (80EE/80EEA) - Max ₹2,00,000</label>
+                                <input type="number" id="homeLoanInterest" placeholder="0" min="0" max="200000" step="1000" value="0">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <select id="age">
+                                <option value="below60">Below 60 years</option>
+                                <option value="60to80">60 to 80 years (Senior Citizen)</option>
+                                <option value="above80">Above 80 years (Super Senior Citizen)</option>
+                            </select>
+                        </div>
+
+                        <div class="button-group">
+                            <button type="button" class="btn-primary" onclick="calculateIncomeTax()">Calculate Tax</button>
+                            <button type="button" class="btn-secondary" onclick="resetForm()">Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="calculator-result" id="result" style="display: none;">
+                        <h3>Tax Calculation Results</h3>
+                        <div class="result-row">
+                            <span>Gross Annual Income:</span>
+                            <strong id="grossIncome">₹0</strong>
+                        </div>
+                        <div class="result-row">
+                            <span>Total Deductions:</span>
+                            <strong id="totalDeductions">₹0</strong>
+                        </div>
+                        <div class="result-row">
+                            <span>Taxable Income:</span>
+                            <strong id="taxableIncome">₹0</strong>
+                        </div>
+                        <div class="result-row">
+                            <span>Income Tax:</span>
+                            <strong id="incomeTax" class="text-danger">₹0</strong>
+                        </div>
+                        <div class="result-row">
+                            <span>Health & Education Cess (4%):</span>
+                            <strong id="cess">₹0</strong>
+                        </div>
+                        <div class="result-row highlight">
+                            <span>Total Tax Liability:</span>
+                            <strong id="totalTax" class="text-danger">₹0</strong>
+                        </div>
+                        <div class="result-row">
+                            <span>Monthly Tax (approx):</span>
+                            <strong id="monthlyTax">₹0</strong>
+                        </div>
+                        <div class="result-row highlight">
+                            <span>Net Annual Income:</span>
+                            <strong id="netIncome" class="text-success">₹0</strong>
+                        </div>
+                    </div>
+
+                    <div class="info-section">
+                        <h3>Income Tax Slabs FY 2025-26</h3>
+                        
+                        <h4>New Tax Regime (Default)</h4>
+                        <ul>
+                            <li>Up to ₹3,00,000: Nil</li>
+                            <li>₹3,00,001 to ₹7,00,000: 5%</li>
+                            <li>₹7,00,001 to ₹10,00,000: 10%</li>
+                            <li>₹10,00,001 to ₹12,00,000: 15%</li>
+                            <li>₹12,00,001 to ₹15,00,000: 20%</li>
+                            <li>Above ₹15,00,000: 30%</li>
+                        </ul>
+
+                        <h4>Old Tax Regime (with Deductions)</h4>
+                        <ul>
+                            <li>Up to ₹2,50,000: Nil (Senior Citizens: ₹3,00,000)</li>
+                            <li>₹2,50,001 to ₹5,00,000: 5%</li>
+                            <li>₹5,00,001 to ₹10,00,000: 20%</li>
+                            <li>Above ₹10,00,000: 30%</li>
+                        </ul>
+
+                        <h4>Standard Deduction</h4>
+                        <p>₹50,000 for salaried individuals (applicable in both regimes)</p>
+
+                        <h4>Section 87A Rebate</h4>
+                        <p>Up to ₹25,000 if taxable income is below ₹7,00,000 (New Regime)</p>
+                        <p>Up to ₹12,500 if taxable income is below ₹5,00,000 (Old Regime)</p>
+                    </div>
+                </div>
+
+                <!-- Sidebar Ad -->
+                <aside class="calculator-sidebar">
+                    <div class="ad-container ad-sidebar">
+                        <ins class="adsbygoogle"
+                             style="display:block"
+                             data-ad-client="ca-pub-6690487239486575"
+                             data-ad-slot="1234567894"
+                             data-ad-format="auto"
+                             data-full-width-responsive="true"></ins>
+                        <script>
+                             (adsbygoogle = window.adsbygoogle || []).push({});
+                        </script>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/income-tax-calculator.js"></script>
+</body>
+</html>
